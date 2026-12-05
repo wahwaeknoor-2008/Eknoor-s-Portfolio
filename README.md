@@ -58,3 +58,9 @@ The form sends through FormSubmit to e4wadhwa@uwaterloo.ca. The first submission
 
 ## Universe edition
 The interactive sculpture, project atlas, procedural project graphics, scroll choreography, motion toggle and portal navigation use plain JavaScript and CSS. No build step required. The personal portrait was removed; social previews use `og-mark.svg`. Upload all files to the repository root; explicitly delete `portrait.png`, `motion.css` and `motion.js` from the old repository.
+
+## Multiverse experiments layer
+
+The original Universe site and its nine project pages are retained. The new Engineering Lab (`#lab`) contains five local browser simulations, a technology-to-project graph built from the existing project tags, a command terminal, and a recruiter dossier. The Journey section has a clickable chronology. The mini-demos are illustrative simulations, not the full original projects; each links to the original case study. AirTouch's actual deployed demo is linked separately. No camera, backend, API key or additional dependencies are required. Text entered in the new sandbox stays in the browser tab. The original contact form, external links and GitHub contribution image still have their original external dependencies.
+
+To preview, run `python3 -m http.server 8000` from this directory and open `http://localhost:8000`. Deploy all files and subdirectories to the existing GitHub Pages repository. Keep `CNAME` unchanged; remove any leftover old portrait asset from the deployed repository if present. The new files are `multiverse.css` and `multiverse.js`.
