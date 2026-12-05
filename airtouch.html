@@ -12,8 +12,8 @@
 <meta content="AirTouch | Eknoor Wadhwa" property="og:title"/>
 <meta content="A gesture-controlled Mac interface using browser-based MediaPipe hand tracking and a local Python WebSocket companion." property="og:description"/>
 <meta content="https://eknoorwadhwa.com/airtouch.html" property="og:url"/>
-<meta content="https://eknoorwadhwa.com/og-mark.svg" property="og:image"/>
-<meta content="summary" name="twitter:card"/>
+<meta content="https://eknoorwadhwa.com/airtouch-poster.webp" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
 <meta content="#1c1b1d" name="theme-color"/>
 <meta content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'self' https://formsubmit.co; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://raw.githubusercontent.com; connect-src 'self'; upgrade-insecure-requests" http-equiv="Content-Security-Policy"/>
 <meta content="strict-origin-when-cross-origin" name="referrer"/>
@@ -47,6 +47,22 @@
 <h1>AirTouch</h1><div class="case-visual project-art"><canvas aria-hidden="true" class="project-canvas" data-art="0" height="480" width="1000"></canvas><span class="art-index">CASE STUDY / 01</span><span class="art-caption">INTERACTIVE STUDY</span><span class="art-cross">+</span></div>
 <p class="proj-sum">A gesture-controlled interface built around a simple question: what if you could move your computer’s cursor without touching a mouse or trackpad? AirTouch tracks a hand in the browser and can connect to a small Python companion running on the user’s own Mac.</p>
 <figure class="flow"><ol><li><span class="flow-n">1</span><b>Camera</b><small>hand enters the frame</small></li><li><span class="flow-n">2</span><b>Tracking</b><small>MediaPipe reads landmarks</small></li><li><span class="flow-n">3</span><b>Gesture</b><small>index move or pinch</small></li><li><span class="flow-n">4</span><b>Mac pointer</b><small>local companion relays input</small></li></ol><figcaption>How the browser-to-Mac interaction works</figcaption></figure>
+
+<h2>Poster and demo</h2>
+<div class="media-grid">
+<figure class="media-card project-poster">
+<img alt="AirTouch project poster with a dark interface, green spotlight glow, the title AirTouch, and the lines 'Everything runs locally on your computer' and 'No touchpad or mouse needed.'" decoding="async" loading="lazy" src="airtouch-poster.webp"/>
+<figcaption>Official AirTouch poster — used as the visual preview for the project.</figcaption>
+</figure>
+<div class="media-card project-video">
+<video controls="" playsinline="" poster="airtouch-poster.webp" preload="metadata">
+<source src="airtouch-demo.mp4" type="video/mp4"/>
+Your browser does not support the video tag.
+</video>
+<p class="media-caption">Short video demo of AirTouch in action. Visitors can watch it directly on the project page or open the full live demo below.</p>
+<div class="links media-links"><a class="text-link" href="airtouch-demo.mp4" target="_blank">Open video file <svg aria-hidden="true" class="ico" focusable="false"><use href="#i-arrow-up-right"></use></svg></a></div>
+</div>
+</div>
 <h2>What I built</h2>
 <ul class="bullets">
 <li>A React and TypeScript web interface using MediaPipe Tasks for real-time, browser-based hand tracking.</li>

@@ -418,3 +418,15 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.8rem); }
 .uw-logo-sm { display: inline-block; margin-bottom: 16px; padding: 8px 12px; }
 .uw-logo-sm img { height: 30px; }
 @media (max-width: 640px) { .hero-foot { align-items: flex-start; } }
+
+
+/* AirTouch media showcase */
+.media-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 22px; }
+.media-card { padding: 18px; border: 1px dashed var(--line-strong); background: transparent; }
+.media-card img, .media-card video { display: block; width: 100%; height: auto; }
+.project-poster { overflow: hidden; }
+.project-poster img { border: 1px solid var(--line); background: #04060c; aspect-ratio: 16 / 9; object-fit: cover; }
+.project-video video { border: 1px solid var(--line); background: #04060c; }
+.media-card figcaption, .media-caption { margin-top: 12px; color: var(--faint); font: 400 .76rem/1.6 var(--mono); }
+.media-links { margin-top: 14px; }
+@media (min-width: 900px) { .media-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; } }
