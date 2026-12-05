@@ -30,6 +30,7 @@
   const tabs = $$('.wl[role="tab"]');
   const panels = $$('.panel[role="tabpanel"]');
   function selectProject(id, focusTab) {
+    if (id !== 'airtouch') document.querySelector('#panel-airtouch video')?.pause();
     tabs.forEach((tab) => {
       const on = tab.dataset.project === id;
       tab.setAttribute('aria-selected', String(on));

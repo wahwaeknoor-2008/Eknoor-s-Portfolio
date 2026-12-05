@@ -430,3 +430,10 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.8rem); }
 .media-card figcaption, .media-caption { margin-top: 12px; color: var(--faint); font: 400 .76rem/1.6 var(--mono); }
 .media-links { margin-top: 14px; }
 @media (min-width: 900px) { .media-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; } }
+
+/* AirTouch inline media player */
+.airtouch-screen{margin:0 0 24px;min-width:0;overflow:hidden;background:#090c11;color:#c1cbd8;border:1px solid var(--line-strong);border-radius:12px;box-shadow:0 12px 36px #0002;}
+.airtouch-screen figcaption,.airtouch-media-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 14px;font:500 .67rem/1.5 var(--mono);letter-spacing:.04em;}
+.airtouch-screen figcaption span:first-child{color:#adff83;}.airtouch-screen video{display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:contain;background:#090c11;border:0;position:relative;z-index:1;}
+.airtouch-media-actions{border-top:1px solid #273237;}.airtouch-media-actions a,.legal .airtouch-media-actions a{color:#adff83;text-decoration:none;}.airtouch-media-actions a:hover,.airtouch-media-actions a:focus-visible{text-decoration:underline;}.airtouch-showcase{margin-top:28px;}.airtouch-showcase h2{margin:0 0 14px;}.airtouch-screen:focus-within{border-color:#adff83;}
+@media(max-width:640px){.airtouch-screen figcaption,.airtouch-media-actions{font-size:.61rem;padding:10px;}}

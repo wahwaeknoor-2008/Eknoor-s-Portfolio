@@ -64,3 +64,6 @@ The interactive sculpture, project atlas, procedural project graphics, scroll ch
 The original Universe site and its nine project pages are retained. The new Engineering Lab (`#lab`) contains five local browser simulations, a technology-to-project graph built from the existing project tags, a command terminal, and a recruiter dossier. The Journey section has a clickable chronology. The mini-demos are illustrative simulations, not the full original projects; each links to the original case study. AirTouch's actual deployed demo is linked separately. No camera, backend, API key or additional dependencies are required. Text entered in the new sandbox stays in the browser tab. The original contact form, external links and GitHub contribution image still have their original external dependencies.
 
 To preview, run `python3 -m http.server 8000` from this directory and open `http://localhost:8000`. Deploy all files and subdirectories to the existing GitHub Pages repository. Keep `CNAME` unchanged; remove any leftover old portrait asset from the deployed repository if present. The new files are `multiverse.css` and `multiverse.js`.
+
+### Hackathons
+The Hackathons section records Haven Guelph (3rd place, Hack Club) and OpenAI Gameathon — Berkeley × Waterloo (participant). The updated one-page résumé is `Eknoor-Wadhwa-Resume.pdf`.
