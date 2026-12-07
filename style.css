@@ -332,9 +332,8 @@ h2 { font-size: clamp(2.2rem, 5vw, 4rem); }
 .gh-user { display: grid; min-width: 0; }
 .gh-user span { color: var(--muted); font-size: .82rem; }
 .gh-top .text-link { margin-left: auto; white-space: nowrap; }
-.gh-graph { padding: 22px 24px; }
-.gh-record-link { display: block; margin-top: 12px; }
-.gh-record { display: block; width: 100%; height: auto; }
+.gh-graph { background: #f3eee3; }
+.gh-player { display: block; width: 100%; border: 0; background: #f3eee3; }
 .gh-note { margin-top: 10px; color: var(--faint); font-size: .76rem; }
 .gh-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border-top: 1px solid var(--line); background: var(--line); }
 .gh-links a { display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: var(--surface); }

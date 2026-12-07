@@ -9,7 +9,7 @@ A spatial editorial interface: a live 3D particle sculpture, a rotating project 
 - **Motion:** drag the sculpture or use arrow keys; switch between the knot, galaxy and wave field. Drag or swipe the project atlas, use the arrows or select a project directly. The header motion toggle remembers your choice; system reduced-motion preferences are respected.
 - **The map:** every project, role and skill on the page is plotted by topic. Ask a question or tap a suggestion and the closest matches light up. It runs in the browser on the page's own text and sends nothing anywhere.
 - **Selected work:** pick a project on the left to read it on the right, with a small flow diagram where one applies. Each project also has its own page under `projects/`.
-- **GitHub:** the contribution record uses the public GitHub calendar. Select the artwork to spin the record, replay the year, or inspect an individual day.
+- **GitHub:** the contribution record uses the public GitHub calendar. The player sits directly in the GitHub section of the homepage. Visitors can spin the record, replay the year, or inspect daily counts there.
 - **Search:** press Ctrl K (Cmd K on a Mac) to jump to any section, project or link.
 - **Contact:** copy the email with one click, or send a message with the form.
 - **Scroll progress:** a small percentage read-out sits bottom right.

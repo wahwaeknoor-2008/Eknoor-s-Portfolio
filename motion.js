@@ -12,12 +12,6 @@
   document.body.append(toggle);
   function updateMotion() {
     root.classList.toggle('motion-off', !enabled());
-    const stillMobile = document.getElementById('record-still-mobile');
-    const still = document.getElementById('record-still');
-    if (stillMobile && still) {
-      stillMobile.media = enabled() ? 'not all' : '(max-width: 600px)';
-      still.media = enabled() ? 'not all' : 'all';
-    }
     toggle.textContent = enabled() ? 'Ⅱ  Pause motion' : reduced.matches ? 'Motion reduced' : '▷  Resume motion';
     toggle.setAttribute('aria-pressed', String(!enabled()));
     toggle.disabled = reduced.matches;
