@@ -333,7 +333,8 @@ h2 { font-size: clamp(2.2rem, 5vw, 4rem); }
 .gh-user span { color: var(--muted); font-size: .82rem; }
 .gh-top .text-link { margin-left: auto; white-space: nowrap; }
 .gh-graph { padding: 22px 24px; }
-.gh-snake { display: block; width: 100%; height: auto; min-height: 90px; margin-top: 12px; padding: 12px 10px; border-radius: 6px; background: #111217; object-fit: contain; }
+.gh-record-link { display: block; margin-top: 12px; }
+.gh-record { display: block; width: 100%; height: auto; }
 .gh-note { margin-top: 10px; color: var(--faint); font-size: .76rem; }
 .gh-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border-top: 1px solid var(--line); background: var(--line); }
 .gh-links a { display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: var(--surface); }
@@ -404,7 +405,6 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.8rem); }
 .meta-list, .contact-list, .links { border-top-style: dashed; }
 .meta-list div, .contact-list div, .tk h3, .tk li, .awards li, .role, .col-title { border-bottom-style: dashed; }
 .palette-list li.active > a, .palette-list li.active > button { box-shadow: inset 2px 0 0 var(--accent-fill); }
-.gh-snake { border-radius: 0; }
 .text-link, .panel-meta, .md-kind, .aw-when, .step-n, .gh-n, .copy-status, .eyebrow { color: var(--accent); }
 .legal a, .form-note a { color: var(--accent); }
 .mark { border-radius: 0; }
