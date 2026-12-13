@@ -126,9 +126,10 @@
             <a href="#work" class="btn btn-primary"
               >Explore work <svg aria-hidden="true" class="ico"><use href="#i-arrow-down" /></svg
             ></a>
-            <a href="#lab" class="btn"
-              ><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6M13 18h7" /></svg
-              >Open lab</a
+            <a href="hardware/" class="btn"
+              ><svg aria-hidden="true" class="ico" viewBox="0 0 24 24">
+                <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10" /></svg
+              >Build in 3D</a
             >
           </div>
         </div>
@@ -663,6 +664,9 @@
                 <a href="projects/arduino.html"
                   >View project <svg aria-hidden="true" class="ico"><use href="#i-arrow-up-right"></use></svg
                 ></a>
+                <a href="hardware/#bin"
+                  >Build in 3D <svg aria-hidden="true" class="ico"><use href="#i-arrow-up-right"></use></svg
+                ></a>
               </div>
             </div>
           </article>
@@ -756,6 +760,26 @@
           <button class="under" data-open="terminal">
             Open terminal <svg aria-hidden="true" class="ico"><use href="#i-arrow-up-right"></use></svg>
           </button>
+        </div>
+        <div class="hardware-promo">
+          <div>
+            <p class="mono"><b>Hardware game &nbsp; / &nbsp; 05 builds</b></p>
+            <h3>Build hardware in 3D</h3>
+            <p>
+              Put together an Arduino Uno or ESP32, then try three of my Arduino projects. Fit the parts and
+              test how each build responds.
+            </p>
+            <a href="hardware/" class="btn btn-primary"
+              >Play hardware lab <svg aria-hidden="true" class="ico"><use href="#i-arrow-up-right"></use></svg
+            ></a>
+          </div>
+          <img
+            src="hardware/previews/uno.webp"
+            loading="lazy"
+            width="976"
+            height="800"
+            alt="3D model of an Arduino Uno board"
+          />
         </div>
         <p class="intro">
           Try the mechanics behind five projects. These small simulations run in this tab, so you can test
@@ -1268,6 +1292,7 @@
             <a href="#work"><span>Selected work</span></a>
           </li>
           <li><a href="#lab">Engineering lab</a></li>
+          <li><a href="hardware/">3D hardware game · ESP32 and Uno</a></li>
           <li><a href="#connections">Projects by technology</a></li>
           <li>
             <a href="#method"><span>How I work</span></a>
@@ -1493,6 +1518,15 @@
           "target": "project:arduino",
           "snippet": "One Arduino Uno, three ways to respond to a sensor reading. A hands-free bin, a radar display, and a fire alarm.",
           "text": "Arduino hardware projects Completed Hardware Three builds using an Arduino Uno and sensors to solve concrete problems. Automatic sensor dustbin that detects objects and opens itself Radar system that detects objects within a set range Fire alarm that triggers alerts on heat or fire conditions Integrated the hardware and software, then tested and debugged each build Arduino Uno C++ Sensors"
+        },
+        {
+          "id": "hardware-lab",
+          "title": "3D hardware lab",
+          "kind": "Interactive game",
+          "group": "lab",
+          "target": "#lab",
+          "snippet": "Assemble an Arduino Uno, ESP32 DevKit, or one of my three sensor projects in a 3D browser game.",
+          "text": "3D hardware game electronics components simulator assembly project directory Arduino Uno ESP32 DevKit automatic bin ultrasonic radar fire alarm"
         },
         {
           "id": "p-nfc",

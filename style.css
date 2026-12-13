@@ -2358,3 +2358,114 @@ video {
     transform: none;
   }
 }
+
+/* Hardware lab entry points */
+.hardware-promo,
+.case .board-art,
+.model-index img {
+  background-color: var(--wash);
+  background-image:
+    linear-gradient(90deg, var(--line) 1px, transparent 1px),
+    linear-gradient(var(--line) 1px, transparent 1px);
+  background-size: 35px 35px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.hardware-promo {
+  margin: 32px 0 44px;
+  padding: clamp(26px, 4vw, 70px);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: var(--gap);
+  isolation: isolate;
+  position: relative;
+}
+.hardware-promo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  background: linear-gradient(100deg, var(--wash) 40%, transparent);
+}
+.hardware-promo h3 {
+  margin: 16px 0;
+  font-size: clamp(32px, 3.6vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  font-weight: 550;
+}
+.hardware-promo p:not(.mono) {
+  color: var(--muted);
+  max-width: 42ch;
+  margin-bottom: 24px;
+}
+.hardware-promo img {
+  width: 100%;
+  height: clamp(245px, 24vw, 392px);
+  object-fit: contain;
+  filter: drop-shadow(7px 17px 15px #0a142933);
+}
+.case .board-art {
+  padding: 4%;
+  object-fit: contain;
+  aspect-ratio: 1.44;
+}
+.model-index {
+  padding: 42px 0;
+  border-top: 1px solid var(--line);
+}
+.model-index nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.model-index img {
+  object-fit: contain;
+  aspect-ratio: 1.4;
+  padding: 5%;
+}
+.model-index span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 1.1rem;
+  font-weight: 550;
+}
+.model-index a:hover {
+  color: var(--accent);
+}
+.model-index a:hover img {
+  border-color: var(--accent);
+}
+@media (max-width: 680px) {
+  .hardware-promo {
+    grid-template-columns: 1fr;
+  }
+  .hardware-promo::before {
+    background: linear-gradient(to top, var(--wash) 45%, transparent);
+  }
+  .hardware-promo img {
+    grid-row: 1;
+    height: 200px;
+  }
+  .model-index nav {
+    grid-template-columns: 1fr;
+  }
+  .model-index a {
+    display: flex;
+    gap: 16px;
+  }
+  .model-index img {
+    width: 30%;
+    aspect-ratio: 1.16;
+    padding: 2%;
+  }
+  .model-index span {
+    flex: 1;
+    margin-top: 0;
+    font-size: 1rem;
+  }
+}

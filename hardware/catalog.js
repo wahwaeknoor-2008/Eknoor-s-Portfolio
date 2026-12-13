@@ -1,0 +1,208 @@
+// Each socket follows a point in the model. The last pair is its location on the flat preview.
+const uno = {
+  name: 'Arduino Uno',
+  at: [-1.945, 0.22, 0.55],
+  tip: 'The controller sits on the wide left side of the base.',
+};
+const wires = {
+  name: 'Jumper wires',
+  at: [0, 0.52, -1.3],
+  tip: 'The wires arc behind the controller to reach the electronics.',
+};
+
+export const kits = [
+  {
+    id: 'uno',
+    name: 'Arduino Uno',
+    summary: 'Assemble an Uno R3, then bring its onboard LED to life.',
+    parts: [
+      {
+        name: 'Pin headers',
+        at: [1.45, 0.12, -2.36],
+        flat: [55, 18],
+        tip: 'The long rows of sockets follow the edges of the board.',
+      },
+      {
+        name: 'ATmega328P',
+        at: [1.25, 0.16, 0.98],
+        flat: [65, 56],
+        tip: 'The microcontroller sits inside the long white outline.',
+      },
+      {
+        name: 'USB Type-B',
+        at: [-2.99, 0.18, -0.83],
+        flat: [17, 55],
+        tip: 'The square metal port sits between the reset button and the power jack.',
+      },
+      {
+        name: 'DC power jack',
+        at: [-2.88, 0.16, 1.82],
+        flat: [30, 80],
+        tip: 'The round plug sits beside the pair of silver capacitors.',
+      },
+      {
+        name: 'Reset button',
+        at: [-2.62, 0.15, -2.21],
+        flat: [14, 44],
+        tip: 'Look for RESET at the corner beside the digital pins.',
+      },
+    ],
+    lamp: [2.65, 0.16, -1.13],
+    lampFlat: [69, 27],
+  },
+  {
+    id: 'esp32',
+    name: 'ESP32 DevKit',
+    summary: 'Fit the wireless module and its supporting parts, then test the status LED.',
+    parts: [
+      {
+        name: 'ESP32-WROOM',
+        at: [1.22, 0.09, 0],
+        flat: [66, 39],
+        tip: 'Leave room for the gold antenna at the end opposite the USB port.',
+      },
+      {
+        name: 'Pin headers',
+        at: [0.55, 0.12, 1.2],
+        flat: [67, 69],
+        tip: 'Find the line of contacts along the long edge.',
+      },
+      {
+        name: 'Micro USB',
+        at: [-2.43, 0.11, 0],
+        flat: [13, 68],
+        tip: 'This port fits in the center of the short edge between two switches.',
+      },
+      {
+        name: 'EN / BOOT buttons',
+        at: [-1.74, 0.14, -0.78],
+        flat: [18, 51],
+        tip: 'These switches flank the USB connector near the printed labels.',
+      },
+      {
+        name: 'Voltage regulator',
+        at: [-0.69, 0.12, 0.57],
+        flat: [45, 65],
+        tip: 'The regulator fits between the USB interface chip and the module, by the EN side.',
+      },
+    ],
+    lamp: [-0.31, 0.16, -0.49],
+    lampFlat: [41, 44],
+  },
+  {
+    id: 'bin',
+    name: 'Hands-free bin',
+    summary: 'Rebuild my automatic bin. Move a virtual hand toward it to open the lid.',
+    parts: [
+      { ...uno, flat: [32, 74] },
+      { ...wires, flat: [36, 54] },
+      {
+        name: 'Ultrasonic sensor',
+        at: [1.75, 2.5, 1.58],
+        flat: [76, 40],
+        tip: 'The two transducers face out from the front of the bin.',
+      },
+      {
+        name: 'Servo motor',
+        at: [0.38, 2.64, -0.78],
+        flat: [50, 34],
+        tip: 'The motor sits on the side of the bin, close to the rear hinge.',
+      },
+      {
+        name: 'Hinged lid',
+        at: [1.75, 3.42, 0.08],
+        flat: [64, 19],
+        tip: 'Cover the opening at the top of the bin.',
+      },
+    ],
+    test: {
+      label: 'Hand distance',
+      unit: ' cm',
+      min: 2,
+      max: 80,
+      initial: 55,
+      help: 'Move your hand closer. The lid opens below 22 cm.',
+      success: (v) => v < 22,
+      yes: 'Lid open',
+      no: 'Lid closed',
+    },
+  },
+  {
+    id: 'radar',
+    name: 'Ultrasonic radar',
+    summary: 'Build my rotating scanner and find a target on its radar display.',
+    parts: [
+      { ...uno, flat: [32, 72] },
+      { ...wires, flat: [36, 43] },
+      {
+        name: 'Servo motor',
+        at: [1.65, 0.63, 0.47],
+        flat: [69, 54],
+        tip: 'The motor turns the scanner from its base.',
+      },
+      {
+        name: 'Ultrasonic sensor',
+        at: [1.65, 1.96, 0.47],
+        flat: [68, 33],
+        tip: 'The sensor rides on the rotating platform above the motor.',
+      },
+      {
+        name: 'Radar display',
+        at: [1.32, 1.33, -1.706],
+        flat: [53, 30],
+        tip: 'The screen stands at the back of the base, behind the scanner.',
+      },
+    ],
+    test: {
+      label: 'Scan angle',
+      unit: '°',
+      min: 0,
+      max: 180,
+      initial: 56,
+      help: 'Sweep the green line across the amber dot near 120°.',
+      success: (v) => Math.abs(v - 121) <= 4,
+      yes: 'Target detected',
+      no: 'Searching',
+    },
+  },
+  {
+    id: 'alarm',
+    name: 'Fire alarm',
+    summary: 'Recreate my sensor alarm and see how the warning light responds to heat.',
+    parts: [
+      { ...uno, flat: [32, 70] },
+      { ...wires, flat: [35, 39] },
+      {
+        name: 'Sensor module',
+        at: [1.43, 0.5, 1.44],
+        flat: [71, 52],
+        tip: 'The sensor faces out at the front of the base.',
+      },
+      {
+        name: 'Piezo buzzer',
+        at: [2.46, 0.24, -0.79],
+        flat: [68, 32],
+        tip: 'The round buzzer sits in the far corner opposite the board.',
+      },
+      {
+        name: 'Warning light',
+        at: [0.59, 0.7, -0.24],
+        flat: [54, 39],
+        tip: 'The red beacon sits between the controller and the buzzer.',
+      },
+    ],
+    lamp: [0.59, 1, -0.24],
+    lampFlat: [54, 37],
+    test: {
+      label: 'Simulated heat',
+      unit: ' °C',
+      min: 20,
+      max: 90,
+      initial: 24,
+      help: 'Raise the temperature to 60 °C to trigger the light in this simulation.',
+      success: (v) => v >= 60,
+      yes: 'Alarm triggered',
+      no: 'Monitoring',
+    },
+  },
+];
