@@ -1,7 +1,9 @@
-// Applies the saved light/dark choice before the page paints. Dark is the default.
-(function () {
+// Read preferences before paint, including when arriving on a case study.
+(() => {
+  const { dataset } = document.documentElement;
   try {
-    var saved = localStorage.getItem('eknoor-theme');
-    if (saved === 'dark' || saved === 'light') document.documentElement.setAttribute('data-theme', saved);
-  } catch (e) { /* storage unavailable: keep the default dark theme */ }
+    const theme = localStorage.getItem('eknoor-theme');
+    if (theme === 'dark' || theme === 'light') dataset.theme = theme;
+    if (localStorage.getItem('ew-universe-motion') === 'off') dataset.motion = 'off';
+  } catch {}
 })();
