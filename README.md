@@ -12,7 +12,7 @@ Run `python3 -m http.server 3000` from this folder and open [localhost:3000](htt
 - `projects/` holds the full case studies. The nine short HTML files at the root forward older links to the canonical pages. Keep `sitemap.xml` in sync with canonical paths.
 - `style.css` defines colors, typography, layouts, focus states, and motion. The Latin fonts and their licenses are in `fonts/`.
 - `theme-init.js` restores preferences before paint. `script.js` handles navigation, gallery and index views, search, video, and contact actions.
-- `geometry.js` draws the knot, galaxy, and wave on demand. Drag or use arrow keys to rotate. Enter cycles figures.
+- `geometry.js` renders the spiral disk and 3D star fields. Drag or use arrow keys to rotate. Enter cycles between galaxy, knot, and wave. Automatic rotation stops offscreen and respects the pause button and reduced motion.
 - `lab.js` runs the five local simulations, technology graph, chronology, terminal, and recruiter overview. The graph reads technology lists from the homepage.
 - `map.js` ranks topics using the JSON search index in `index.html`. When editing a project, update the homepage summary, case study, and matching search entry together.
 

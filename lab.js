@@ -42,7 +42,7 @@
     return [c, c.getContext('2d')];
   };
   function grid(ctx) {
-    ctx.fillStyle = '#22221f';
+    ctx.fillStyle = '#101a24';
     ctx.fillRect(0, 0, 600, 360);
     ctx.strokeStyle = '#ffffff0b';
     ctx.lineWidth = 1;
@@ -80,15 +80,15 @@
         k = 1.45;
       g.lineWidth = 1;
       for (let i = 30; i <= 180; i += 30) {
-        g.strokeStyle = '#efeee640';
+        g.strokeStyle = '#85e4c740';
         g.beginPath();
         g.arc(X, Y, i * k, Math.PI, 2 * Math.PI);
         g.stroke();
-        g.fillStyle = '#ceccc0';
+        g.fillStyle = '#c0d9d6';
         g.font = '12px monospace';
         g.fillText(i + 'cm', X + i * k + 3, Y - 4);
       }
-      g.fillStyle = '#f7f3e815';
+      g.fillStyle = '#9ef6ce15';
       g.beginPath();
       g.moveTo(X, Y);
       g.arc(X, Y, r * k, Math.PI, 2 * Math.PI);
@@ -97,24 +97,24 @@
       const t = (a * Math.PI) / 180,
         x = X - Math.cos(t) * d * k,
         y = Y - Math.sin(t) * d * k;
-      g.strokeStyle = '#f7f3e844';
+      g.strokeStyle = '#9ef6ce44';
       g.beginPath();
       g.moveTo(X, Y);
       g.lineTo(x, y);
       g.stroke();
       if (scanned) {
-        g.strokeStyle = '#f7f3e8';
+        g.strokeStyle = '#9ef6ce';
         g.lineWidth = 2;
         g.beginPath();
         g.moveTo(X, Y);
         g.lineTo(X - Math.cos(scan) * 180 * k, Y - Math.sin(scan) * 180 * k);
         g.stroke();
       }
-      g.fillStyle = scanned ? (d <= r ? '#f7f3e8' : '#ff6542') : '#d9e3e0';
+      g.fillStyle = scanned ? (d <= r ? '#9ef6ce' : '#ffb985') : '#e1eeef';
       g.beginPath();
       g.arc(x, y, 7, 0, Math.PI * 2);
       g.fill();
-      g.fillStyle = '#f7f3e8';
+      g.fillStyle = '#9ef6ce';
       g.fillRect(X - 12, Y - 4, 24, 12);
       g.font = '13px monospace';
       g.fillText('SIMULATED ULTRASONIC SENSOR', 20, 25);
@@ -182,16 +182,16 @@
     function draw() {
       grid(g);
       targets.forEach(([a, b], j) => {
-        g.strokeStyle = j < i ? '#f7f3e8' : j === i ? '#f7f3e8' : '#99978e';
+        g.strokeStyle = j < i ? '#9ef6ce' : j === i ? '#9ef6ce' : '#8391a6';
         g.lineWidth = j === i ? 3 : 1;
         g.beginPath();
         g.arc(a, b, 29, 0, Math.PI * 2);
         g.stroke();
-        g.fillStyle = j < i ? '#f7f3e8' : '#bebbb4';
+        g.fillStyle = j < i ? '#9ef6ce' : '#bac7d6';
         g.font = '15px monospace';
         g.fillText(j < i ? '✓' : String(j + 1), a - 5, b + 5);
       });
-      g.strokeStyle = '#ff6542';
+      g.strokeStyle = '#ffb985';
       g.lineWidth = 2;
       g.beginPath();
       g.arc(x, y, 13, 0, Math.PI * 2);
@@ -200,7 +200,7 @@
       g.moveTo(x, y - 19);
       g.lineTo(x, y + 19);
       g.stroke();
-      g.fillStyle = '#f7f3e8';
+      g.fillStyle = '#9ef6ce';
       g.font = '13px monospace';
       g.fillText('POINTER / ' + Math.round(x) + ', ' + Math.round(y), 18, 24);
     }
@@ -354,19 +354,19 @@
     const keys = new Set();
     function draw() {
       grid(g);
-      g.fillStyle = '#f7f3e8';
+      g.fillStyle = '#9ef6ce';
       g.fillRect(p - 50, 323, 100, 10);
-      g.fillStyle = '#ff6542';
+      g.fillStyle = '#ffb985';
       g.beginPath();
       g.arc(x, y, 10, 0, Math.PI * 2);
       g.fill();
-      g.fillStyle = '#f7f3e8';
+      g.fillStyle = '#9ef6ce';
       g.font = '14px monospace';
       g.fillText('SCORE / ' + score, 18, 25);
       if (!playing) {
-        g.fillStyle = '#22221fcf';
+        g.fillStyle = '#101a24cf';
         g.fillRect(0, 0, 600, 360);
-        g.fillStyle = '#f7f3e8';
+        g.fillStyle = '#9ef6ce';
         g.textAlign = 'center';
         g.font = '23px monospace';
         g.fillText(started ? 'PAUSED / READY' : 'READY TO BOUNCE', 300, 180);

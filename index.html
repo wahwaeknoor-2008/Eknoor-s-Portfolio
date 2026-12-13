@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
@@ -19,7 +19,7 @@
     <meta content="https://eknoorwadhwa.com/" property="og:url" />
     <meta content="https://eknoorwadhwa.com/images/preview.png" property="og:image" />
     <meta content="summary_large_image" name="twitter:card" />
-    <meta content="#f8f7f1" name="theme-color" />
+    <meta content="#090d12" name="theme-color" />
     <meta
       content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src https://eknoor-project-dial.vercel.app/activity/; form-action 'self' https://formsubmit.co; style-src 'self' 'unsafe-inline'; upgrade-insecure-requests"
       http-equiv="Content-Security-Policy"
@@ -29,7 +29,8 @@
     <link href="favicon.ico" rel="icon" sizes="48x48" />
     <link href="apple-touch-icon.png" rel="apple-touch-icon" />
 
-    <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="images/spiral.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
     <script src="theme-init.js"></script>
     <link href="style.css" rel="stylesheet" />
     <script defer src="script.js"></script>
@@ -82,7 +83,15 @@
     ><a class="skip-link" href="#top">Skip to content</a>
     <header>
       <div class="wrap bar">
-        <a class="brand" aria-label="EW. Eknoor Wadhwa home" href="#top">EW<span>.</span></a>
+        <a class="brand" aria-label="Eknoor Wadhwa home" href="#top"
+          ><svg aria-hidden="true" viewBox="0 0 32 32" class="mark">
+            <path
+              stroke="currentColor"
+              stroke-width="3.5"
+              d="M16 0v32M0 16h32M4.69 4.69l22.62 22.62M4.69 27.31 27.31 4.69"
+            /></svg
+          ><span>Eknoor Wadhwa</span></a
+        >
         <nav id="site-nav" aria-label="Main">
           <a href="#work">Work</a><a href="#lab">Lab</a><a href="#journey">About</a
           ><a href="#record">Experience</a><a href="#contact">Contact</a>
@@ -90,7 +99,7 @@
         <div class="tools">
           <button id="palette-open" aria-label="Search portfolio" title="Search (Ctrl or Cmd + K)">
             <svg aria-hidden="true" class="ico"><use href="#i-search"></use></svg></button
-          ><button class="theme-toggle" aria-label="Switch to dark mode">
+          ><button class="theme-toggle" aria-label="Switch to light mode">
             <svg aria-hidden="true" class="ico"><use href="#i-moon"></use></svg
             ><svg aria-hidden="true" class="ico"><use href="#i-sun"></use></svg>
           </button>
@@ -107,75 +116,76 @@
     <main id="top" class="wrap" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hello">
-          <a class="availability mono" href="#contact"><i></i>Available for Spring 2027 co-op</a>
+          <a href="#contact" class="availability"><i></i>Available for Spring 2027 co-op</a>
           <h1 id="hero-title">Eknoor<br />Wadhwa<span>.</span></h1>
           <p>
-            I study Computer Science at the <strong>University of Waterloo</strong>. I build web apps and
-            experiment with hand tracking and NFC.
+            I study Computer Science at the <strong>University of Waterloo</strong>. I build apps that respond
+            to hand gestures, NFC taps, and sensor data.
           </p>
           <div class="actions">
             <a href="#work" class="btn btn-primary"
-              >View work <svg aria-hidden="true" class="ico"><use href="#i-arrow-down"></use></svg
+              >Explore work <svg aria-hidden="true" class="ico"><use href="#i-arrow-down" /></svg
             ></a>
-            <div class="social">
-              <a
-                href="https://github.com/wahwaeknoor-2008"
-                aria-label="GitHub"
-                title="GitHub"
-                target="_blank"
-                rel="noopener noreferrer"
-                ><svg aria-hidden="true" class="ico"><use href="#i-github"></use></svg></a
-              ><a
-                href="https://linkedin.com/in/eknoor-wadhwa-a18661363"
-                aria-label="LinkedIn"
-                title="LinkedIn"
-                target="_blank"
-                rel="noopener noreferrer"
-                ><svg aria-hidden="true" class="ico"><use href="#i-linkedin"></use></svg></a
-              ><a href="mailto:e4wadhwa@uwaterloo.ca" aria-label="Email Eknoor" title="Email Eknoor"
-                ><svg aria-hidden="true" class="ico"><use href="#i-mail"></use></svg
-              ></a>
-            </div>
+            <a href="#lab" class="btn"
+              ><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6M13 18h7" /></svg
+              >Open lab</a
+            >
           </div>
         </div>
         <figure id="sculpture">
           <div class="draft">
-            <svg viewBox="0 0 560 430" aria-hidden="true" preserveAspectRatio="none">
-              <path class="guide" d="M0 215H560M280 0V430" />
-              <ellipse class="guide" cx="280" cy="215" rx="210" ry="210" />
-              <path
-                class="marks"
-                d="M0 6h12M6 0v12M548 6h12M554 0v12M0 424h12M6 418v12M548 424h12M554 418v12"
-              />
-            </svg>
             <canvas
               id="universe-canvas"
               tabindex="0"
-              aria-label="3D trefoil knot. Drag or use the arrow keys to rotate. Enter changes the figure."
+              aria-label="3D spiral galaxy. Drag or use the arrow keys to rotate. Enter changes the figure."
               role="img"
             ></canvas>
           </div>
           <figcaption>
-            <div class="fig-controls">
-              <button class="arrow" id="previous-figure" title="Previous figure" aria-label="Previous figure">
-                <svg aria-hidden="true" class="ico"><use href="#i-arrow-left"></use></svg></button
-              ><span class="mono" id="shape-name" aria-live="polite"><b>Fig. 01</b> — Trefoil knot</span
-              ><button class="arrow" id="next-figure" title="Next figure" aria-label="Next figure">
-                <svg aria-hidden="true" class="ico"><use href="#i-arrow-right"></use></svg>
-              </button>
-            </div>
             <span class="hint"
               ><svg class="ico" aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M3 10c2-6 18-5 18 2s-17 7-18 1m4-1-4-2L2 6" />
-              </svg>
-              Drag to rotate</span
+                <path d="M3 10c2-6 18-5 18 2s-17 7-18 1m4-1-4-2L2 6" /></svg
+              >Drag to rotate</span
             >
+            <div class="fig-controls">
+              <button id="previous-figure" title="Previous figure" aria-label="Previous figure">
+                <svg aria-hidden="true" class="ico"><use href="#i-arrow-left" /></svg>
+              </button>
+              <span id="shape-name" aria-live="polite">Galaxy</span>
+              <button id="next-figure" title="Next figure" aria-label="Next figure">
+                <svg aria-hidden="true" class="ico"><use href="#i-arrow-right" /></svg>
+              </button>
+              <button id="spin" aria-label="Pause rotation" title="Pause rotation">
+                <svg aria-hidden="true" class="ico" viewBox="0 0 24 24">
+                  <path d="M8 5v14m8-14v14" stroke-width="3" />
+                </svg>
+              </button>
+            </div>
           </figcaption>
         </figure>
+        <div class="social">
+          <a
+            href="https://github.com/wahwaeknoor-2008"
+            aria-label="GitHub"
+            title="GitHub"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><svg aria-hidden="true" class="ico"><use href="#i-github"></use></svg><span>GitHub</span></a
+          ><a
+            href="https://linkedin.com/in/eknoor-wadhwa-a18661363"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><svg aria-hidden="true" class="ico"><use href="#i-linkedin"></use></svg><span>LinkedIn</span></a
+          ><a href="mailto:e4wadhwa@uwaterloo.ca" aria-label="Email Eknoor" title="Email Eknoor"
+            ><svg aria-hidden="true" class="ico"><use href="#i-mail"></use></svg><span>Email</span></a
+          >
+        </div>
       </section>
       <section id="work" class="section">
         <div class="section-head">
-          <h2>Selected work<sup>09</sup></h2>
+          <h2>Selected work</h2>
           <div class="switches">
             <button id="index-toggle" aria-pressed="false" aria-controls="collection">
               <svg viewBox="0 0 24 24" class="ico" aria-hidden="true">

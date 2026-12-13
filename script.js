@@ -12,7 +12,7 @@
     const label = light ? 'Switch to dark mode' : 'Switch to light mode';
     $('.theme-toggle').setAttribute('aria-label', label);
     $('.theme-toggle').title = label;
-    $('meta[name="theme-color"]').content = light ? '#f8f7f1' : '#191916';
+    $('meta[name="theme-color"]').content = light ? '#f5faf9' : '#090d12';
   }
   theme();
   $('.theme-toggle').onclick = () => {
