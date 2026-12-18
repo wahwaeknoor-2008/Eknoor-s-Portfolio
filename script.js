@@ -12,7 +12,7 @@
     const label = light ? 'Switch to dark mode' : 'Switch to light mode';
     $('.theme-toggle').setAttribute('aria-label', label);
     $('.theme-toggle').title = label;
-    $('meta[name="theme-color"]').content = light ? '#f5faf9' : '#090d12';
+    $('meta[name="theme-color"]').content = light ? '#f8f7f2' : '#151614';
   }
   theme();
   $('.theme-toggle').onclick = () => {
@@ -94,6 +94,21 @@
   const panels = $$('.panel'),
     indexToggle = $('#index-toggle');
   const list = () => gallery.classList.contains('list');
+  for (const art of $$('.art', gallery)) {
+    art.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || e.buttons || list() || root.dataset.motion !== 'on') return;
+      const bounds = art.getBoundingClientRect();
+      const x = (e.clientX - bounds.left) / bounds.width;
+      const y = (e.clientY - bounds.top) / bounds.height;
+      art.style.setProperty('--ry', (x - 0.5) * 8 + 'deg');
+      art.style.setProperty('--rx', (0.5 - y) * 8 + 'deg');
+      art.style.setProperty('--shine-x', x * 100 + '%');
+      art.style.setProperty('--shine-y', y * 100 + '%');
+    });
+    art.addEventListener('pointerleave', () => {
+      for (const name of ['--rx', '--ry', '--shine-x', '--shine-y']) art.style.removeProperty(name);
+    });
+  }
   function current() {
     const x = gallery.getBoundingClientRect().left;
     return panels.findIndex((p) => p.getBoundingClientRect().left >= x - 3);

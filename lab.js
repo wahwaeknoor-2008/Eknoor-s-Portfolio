@@ -663,7 +663,8 @@
     else if (cmd === 'unlock universe') {
       print('SECRET / You found the hidden command. A new shape awaits.');
       term.close();
-      location.hash = 'top';
+      document.querySelector('#universe').open = true;
+      location.hash = 'universe';
       document.dispatchEvent(new Event('galaxy'));
     } else print('Command not found. Type help.');
   }

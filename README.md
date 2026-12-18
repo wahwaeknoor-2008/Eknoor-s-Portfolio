@@ -12,9 +12,25 @@ Run `python3 -m http.server 3000` from this folder and open [localhost:3000](htt
 - `projects/` holds the full case studies. The ten short HTML files at the root forward older links to the canonical pages. Keep `sitemap.xml` in sync with canonical paths.
 - `style.css` defines colors, typography, layouts, focus states, and motion. The Latin fonts and their licenses are in `fonts/`.
 - `theme-init.js` restores preferences before paint. `script.js` handles navigation, gallery and index views, search, video, and contact actions.
-- `geometry.js` renders the spiral disk and 3D star fields. Drag or use arrow keys to rotate. Enter cycles between galaxy, knot, and wave. Automatic rotation stops offscreen and respects the pause button and reduced motion.
+- `geometry.js` renders the spiral disk and 3D star fields in the engineering lab. Drag or use arrow keys to rotate. Enter cycles between galaxy, knot, and wave. Automatic rotation stops offscreen and respects the pause button and reduced motion.
 - `lab.js` runs the five local simulations, technology graph, chronology, terminal, and recruiter overview. The graph reads technology lists from the homepage.
 - `map.js` ranks topics using the JSON search index in `index.html`. When editing a project, update the homepage summary, case study, and matching search entry together.
+
+## The desktop computer
+
+The opening scene is an original Three.js model built from geometry, lights, decals and a live canvas texture. The computer and hardware lab share the existing local Three.js bundle.
+
+- Drag the computer or focus it and use the arrow keys. Home resets the view. Tap the cat to see its reaction.
+- Select **Projects** to move closer to the glass. Use the left and right arrows to browse the same case studies as the gallery. Click the display to open a project.
+- Select **Arcade** to play Cat Hop. Start with a tap or Space and jump over each obstacle. Escape returns to the cat. Scores last for the current page visit.
+- `desktop/machine.js` builds the computer, `desktop/display.js` draws its programs and `desktop/desk.js` handles input, camera transitions and visibility. The opening scene pauses offscreen. Reduced motion disables idle movement and skips camera transitions.
+- `images/ew-01.webp` is a 1280 × 1024 transparent render at the starting angle. The live display sits over it on devices without WebGL 2. Check the screen alignment in `desk.css` when changing the model. The handwritten label uses a local subset of Caveat with the license in `fonts/`.
+
+## DevDeck case study
+
+[Inspect the stand](projects/devdeck.html#stand) by dragging, using arrow keys, or choosing **Separate parts**. `desktop/stand.js` loads the model near the viewport. A static render remains available if the graphics context fails.
+
+The [DevDeck print files](https://github.com/wahwaeknoor-2008/wahwaeknoor-2008/tree/main/DevDeck/print) are the source for `desktop/stand.json`. Each part stores the STL's unique vertices in millimetres and a flat array of triangle indices. The two 128 × 64 displays contain sample firmware output encoded as hex, one bit per pixel in row order, most significant bit first. The model uses the assembly transform from the OpenSCAD file.
 
 ## 3D hardware lab
 

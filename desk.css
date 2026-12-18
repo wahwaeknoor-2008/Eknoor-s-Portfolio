@@ -1,0 +1,514 @@
+@font-face {
+  font-family: Note;
+  src: url(fonts/caveat-label.ttf) format('truetype');
+  font-display: swap;
+}
+.hero {
+  grid-template-columns: 46% 54%;
+  align-items: center;
+  padding: clamp(44px, 4.9vw, 81px) 0 clamp(42px, 4vw, 66px);
+  row-gap: 23px;
+}
+.hello {
+  align-self: end;
+}
+.availability {
+  font: 400 clamp(11px, 0.9vw, 13px) / 1.5 var(--mono);
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.availability i {
+  background: #279256;
+  box-shadow: 0 0 0 4px #52bd7826;
+  width: 8px;
+  height: 8px;
+}
+.hero h1 {
+  font-size: clamp(82px, 9.23vw, 146px);
+  line-height: 0.89;
+  letter-spacing: -0.079em;
+  font-weight: 710;
+  margin: 0.2em 0 0.23em -0.052em;
+}
+.hero h1 span:after {
+  border-radius: 0;
+  background: var(--signal);
+  bottom: 0.108em;
+  width: 0.124em;
+  height: 0.124em;
+  left: 0.075em;
+}
+.hello > p {
+  max-width: 24.5em;
+  color: var(--muted);
+  font-size: clamp(17px, 1.36vw, 21px);
+  line-height: 1.54;
+}
+.hello > p strong {
+  font-weight: 610;
+}
+.hello > p a {
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.2em;
+}
+.hello > p a:hover {
+  text-decoration-color: currentColor;
+}
+.actions {
+  margin-top: clamp(24px, 2vw, 34px);
+  gap: 12px;
+}
+.actions .btn {
+  font-size: 0.98rem;
+  height: 49px;
+  font-weight: 580;
+  gap: 13px;
+  padding: 0 19px;
+}
+.actions .btn-primary {
+  gap: 21px;
+}
+.actions .btn:not(.btn-primary) {
+  border-color: var(--line-strong);
+}
+.actions .btn:not(.btn-primary):hover {
+  background: var(--wash);
+  color: var(--text);
+  border-color: var(--text);
+}
+.social {
+  align-self: start;
+  gap: 25px;
+}
+.social a {
+  font-size: 0.92rem;
+  color: var(--text);
+  font-weight: 490;
+}
+.social a:hover {
+  color: var(--accent);
+}
+.social .ico {
+  width: 18px;
+  height: 18px;
+}
+.computer {
+  position: relative;
+  grid-row: 1 / 3;
+  grid-column: 2;
+  align-self: center;
+  min-width: 0;
+}
+.desk {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.25;
+  isolation: isolate;
+}
+.desk:before {
+  content: '';
+  position: absolute;
+  inset: -8% -4% -2%;
+  background-image: radial-gradient(circle, var(--line-strong) 0.82px, transparent 0.95px);
+  background-size: 18px 18px;
+  opacity: 0.42;
+  mask-image: radial-gradient(ellipse at 50% 49%, black 30%, transparent 73%);
+}
+.machine,
+.device,
+.backup {
+  inset: 0;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.device {
+  cursor: grab;
+  touch-action: pan-y;
+  z-index: 2;
+  outline-offset: -1px;
+}
+.device:active {
+  cursor: grabbing;
+}
+.monitor {
+  display: none;
+}
+.ready .backup {
+  visibility: hidden;
+}
+/* Project the live 2D surface onto the rendered computer on WebGL-free devices. */
+.flat .monitor {
+  display: block;
+  position: absolute;
+  left: 28.06%;
+  top: 24.78%;
+  width: 34.22%;
+  height: 32.48%;
+  transform-origin: 0 0;
+  transform: matrix(1, 0.1136, 0, 1, 0, 0);
+  border-radius: 7%;
+  pointer-events: none;
+}
+.flat .device {
+  cursor: pointer;
+}
+.flat .device:active {
+  cursor: pointer;
+}
+.hero .computer figcaption {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  pointer-events: auto;
+  min-height: 40px;
+}
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.computer button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.87rem;
+  font-weight: 530;
+  min-height: 38px;
+  padding: 0 12px;
+  color: var(--muted);
+}
+.computer button .ico {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.8;
+}
+.channel button {
+  border: 1px solid transparent;
+  border-radius: 5px;
+}
+.channel button[aria-pressed='true'] {
+  color: var(--text);
+  border-color: var(--line);
+  background: var(--wash);
+  box-shadow: 0 2px var(--line);
+}
+.channel button[aria-pressed='true'] svg {
+  color: var(--accent);
+}
+.channel button:hover,
+.computer button:hover {
+  color: var(--accent);
+}
+.channel button:active {
+  transform: translateY(2px);
+}
+.computer .reset-pc {
+  position: absolute;
+  z-index: 3;
+  top: 5%;
+  right: 2%;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  background: var(--paper);
+  padding: 0;
+}
+.note {
+  position: absolute;
+  z-index: 3;
+  right: 1%;
+  top: 0%;
+  font:
+    26px/1 Note,
+    cursive;
+  color: var(--text);
+  transform: rotate(9deg);
+  pointer-events: none;
+}
+.note svg {
+  width: 59px;
+  display: block;
+  margin: 5px 0 0 -13px;
+  transform: rotate(-12deg);
+}
+.desk:has(.reset-pc:not([hidden])) .note,
+.flat .note,
+.computer:not(.ready) .note {
+  display: none;
+}
+.program-help {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  bottom: calc(100% + 8px);
+  gap: 1px;
+  padding: 2px 5px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px #140c0314;
+}
+.computer .pc-action {
+  font: 400 12px var(--mono);
+  white-space: nowrap;
+  color: var(--text);
+}
+.computer .pc-action:hover {
+  color: var(--accent);
+}
+.computer:not(.files) .program-help button:not(.pc-action) {
+  display: none;
+}
+.computer:not(.ready):not(.flat) .channel {
+  visibility: hidden;
+}
+#sculpture {
+  position: relative;
+  height: clamp(320px, 39vw, 535px);
+  pointer-events: auto;
+  margin-top: 15px;
+}
+#sculpture .draft {
+  position: absolute;
+  inset: 0 0 48px;
+  z-index: 0;
+  mask-image: none;
+  margin: 0;
+  aspect-ratio: auto;
+}
+#sculpture figcaption {
+  grid-row: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#sculpture .hint {
+  display: flex;
+}
+#work {
+  padding-top: clamp(31px, 2.9vw, 46px);
+}
+#work .section-head {
+  margin-bottom: clamp(16px, 1.5vw, 26px);
+}
+@media (min-width: 1050px) and (max-height: 820px) {
+  .hero {
+    padding-block: 36px 38px;
+    row-gap: 18px;
+  }
+  .hero h1 {
+    font-size: min(9.2vw, 14.8vh);
+    margin-block: 0.175em 0.21em;
+  }
+  .computer {
+    width: min(100%, 77vh);
+    justify-self: center;
+  }
+  .actions {
+    margin-top: 22px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .hero {
+    grid-template-columns: 48% 52%;
+    padding: 49px 0 43px;
+    row-gap: 16px;
+  }
+  .hero h1 {
+    font-size: 9.35vw;
+  }
+  .hello > p {
+    font-size: 16px;
+    max-width: 96%;
+  }
+  .note {
+    font-size: 21px;
+    top: -3%;
+  }
+  .note svg {
+    width: 44px;
+  }
+  .actions .btn {
+    padding-inline: 12px;
+    gap: 8px;
+    height: 46px;
+    font-size: 0.9rem;
+  }
+  .social {
+    gap: 18px;
+  }
+  .computer button {
+    gap: 6px;
+    padding: 0 9px;
+  }
+  .channel {
+    gap: 2px;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto auto;
+    padding: 37px 0 34px;
+    gap: 0;
+  }
+  .hero h1 {
+    font-size: clamp(56px, 18.6vw, 105px);
+    margin: 0.25em 0 0.26em -0.05em;
+  }
+  .hello > p {
+    font-size: clamp(16px, 3.45vw, 18px);
+    max-width: 27em;
+  }
+  .actions {
+    margin-top: 20px;
+  }
+  .actions .btn {
+    font-size: 0.9rem;
+    gap: 10px;
+    padding: 0 14px;
+    height: 45px;
+  }
+  .social {
+    grid-row: 2;
+    gap: 21px;
+    margin-top: 11px;
+  }
+  .social a {
+    font-size: 0.855rem;
+  }
+  .computer {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 21px auto 0;
+    width: min(100%, 500px);
+  }
+  .note {
+    top: -4%;
+    right: -1%;
+    font-size: 21px;
+  }
+  .note svg {
+    width: 39px;
+    margin: 2px 0 0 0;
+  }
+  .channel {
+    gap: 2px;
+  }
+  .computer button {
+    padding-inline: 10px;
+    min-height: 39px;
+    font-size: 0.825rem;
+    gap: 6px;
+  }
+  .program-help {
+    bottom: calc(100% + 5px);
+  }
+  .channel button .ico {
+    width: 17px;
+  }
+  .availability {
+    font-size: 11px;
+  }
+  #work {
+    padding-top: 28px;
+  }
+  #sculpture .hint {
+    font-size: 0.8rem;
+  }
+}
+@media (max-width: 410px) {
+  .actions,
+  .channel {
+    gap: 6px;
+  }
+  .actions .btn {
+    font-size: 0.865rem;
+    padding: 0 11px;
+    gap: 7px;
+  }
+  .channel button {
+    padding: 0 7px;
+    gap: 5px;
+  }
+  .hero h1 {
+    font-size: 19.5vw;
+  }
+  .social {
+    gap: 17px;
+  }
+  .note {
+    font-size: 19px;
+  }
+  #sculpture .hint {
+    font-size: 0;
+    gap: 0;
+  }
+  #work h2 {
+    font-size: clamp(26px, 8vw, 34px);
+  }
+  .availability {
+    font-size: 10px;
+  }
+}
+
+/* Move up to the glass when reading a project or playing Cat Hop. */
+.device {
+  border-radius: 12px;
+}
+.closeup .device {
+  cursor: pointer;
+}
+.closeup .note {
+  display: none;
+}
+.closeup .program-help {
+  bottom: calc(100% + 1.5%);
+}
+.hero .computer figcaption {
+  margin-top: 6px;
+}
+.closeup.flat .backup {
+  visibility: hidden;
+}
+.closeup.flat .machine {
+  background: #e5dac6;
+  border-radius: 12px;
+  box-shadow: inset 0 -2px 0 1px #a29580;
+}
+.closeup.flat .monitor {
+  left: 9%;
+  top: 9%;
+  width: 82%;
+  height: 75%;
+  transform: none;
+  box-shadow:
+    0 0 0 3px #292622,
+    0 0 0 7px #766c61,
+    0 0 0 10px #b6ac9a;
+}
+@media (max-width: 520px) {
+  .closeup .program-help {
+    bottom: calc(100% + 1px);
+  }
+  .closeup .program-help button {
+    min-height: 36px;
+  }
+  .closeup .program-help {
+    gap: 0;
+    padding: 0 3px;
+  }
+}
+@media (max-width: 370px) {
+  .closeup .program-help button {
+    padding: 0 6px;
+    font-size: 11px;
+  }
+}

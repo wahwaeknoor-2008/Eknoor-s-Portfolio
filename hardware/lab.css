@@ -15,7 +15,7 @@
   --soft: #a6b1bd;
   --line: #252e38;
   --surface: #0d1219;
-  --mint: #92f5cc;
+  --accent: #ff9465;
   --top: 72px;
   background: #090d12;
   color: var(--ink);
@@ -61,7 +61,7 @@ button:disabled {
   cursor: default;
 }
 :focus-visible {
-  outline: 2px solid var(--mint);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 #panelTitle:focus {
@@ -105,7 +105,7 @@ header {
 .brand svg {
   width: 28px;
   height: 28px;
-  color: var(--mint);
+  color: var(--accent);
   stroke-linecap: butt;
 }
 .by {
@@ -122,7 +122,7 @@ header {
   font-variant-numeric: tabular-nums;
 }
 #score svg {
-  color: var(--mint);
+  color: var(--accent);
 }
 .back {
   border: 1px solid #303944;
@@ -205,14 +205,14 @@ h3 {
   flex: none;
 }
 .directory a[aria-current] {
-  color: var(--mint);
-  background: #142722;
-  border-color: #294b42;
+  color: var(--accent);
+  background: #37241d;
+  border-color: #774b35;
 }
 .done {
   display: inline-flex;
   margin-left: auto;
-  color: var(--mint);
+  color: var(--accent);
 }
 .library {
   margin-top: auto;
@@ -257,7 +257,7 @@ h3 {
   pointer-events: none;
 }
 #serial {
-  color: var(--mint);
+  color: var(--accent);
   white-space: pre;
 }
 #choose {
@@ -342,9 +342,9 @@ canvas:active {
 }
 #explode[aria-pressed='true'],
 #parts button[aria-pressed='true'] {
-  color: var(--mint);
-  border-color: #4b9c82;
-  background: #122c28;
+  color: var(--accent);
+  border-color: #b4724d;
+  background: #36241d;
 }
 #bench {
   border-left: 1px solid var(--line);
@@ -395,7 +395,7 @@ canvas:active {
 #parts .detail {
   margin-left: auto;
   flex: none;
-  color: var(--mint);
+  color: var(--accent);
 }
 #parts .detail {
   color: #94a3b1;
@@ -404,13 +404,13 @@ canvas:active {
 }
 #parts [aria-pressed='true'] .detail {
   transform: rotate(45deg);
-  color: var(--mint);
+  color: var(--accent);
 }
 #bar {
   height: 4px;
   border-radius: 2px;
   margin-bottom: 20px;
-  background: linear-gradient(to right, var(--mint) var(--progress), #24313b var(--progress));
+  background: linear-gradient(to right, var(--accent) var(--progress), #24313b var(--progress));
 }
 #feedback {
   margin: 16px 0;
@@ -419,7 +419,7 @@ canvas:active {
 }
 #feedback.good,
 .active {
-  color: var(--mint);
+  color: var(--accent);
 }
 #feedback.wrong {
   color: #ffb89e;
@@ -439,8 +439,8 @@ canvas:active {
   line-height: 1.15;
 }
 .primary {
-  background: var(--mint);
-  color: #0b2a20;
+  background: var(--accent);
+  color: #33241d;
 }
 .secondary,
 #power {
@@ -472,10 +472,10 @@ canvas:active {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1.5px solid var(--mint);
+  border: 1.5px solid var(--accent);
   background: #0b161e;
   box-shadow: 0 0 0 4px #07121566;
-  color: var(--mint);
+  color: var(--accent);
   font:
     500 15px Mono,
     monospace;
@@ -487,9 +487,9 @@ canvas:active {
   inset: -4px;
 }
 #targets .hint {
-  background: var(--mint);
+  background: var(--accent);
   color: #071715;
-  box-shadow: 0 0 0 8px #73ffd456;
+  box-shadow: 0 0 0 8px #ff976b56;
 }
 #targets .miss {
   color: #ffb89e;
@@ -554,11 +554,11 @@ output {
   font:
     400 14px Mono,
     monospace;
-  color: var(--mint);
+  color: var(--accent);
 }
 input[type='range'] {
   grid-column: 1/-1;
-  accent-color: var(--mint);
+  accent-color: var(--accent);
   cursor: pointer;
   margin: 0;
   width: 100%;
@@ -621,7 +621,7 @@ dialog .library {
 }
 #library a:after {
   content: '↗';
-  color: var(--mint);
+  color: var(--accent);
 }
 .offline {
   width: min(90%, 560px);
@@ -638,7 +638,7 @@ dialog .library {
   height: auto;
 }
 noscript a {
-  color: var(--mint);
+  color: var(--accent);
 }
 @media (hover: hover) {
   .back:hover,
@@ -653,15 +653,15 @@ noscript a {
     border-color: #4b6170;
   }
   .primary:hover {
-    background: #baffdf;
+    background: #ffdcc8;
   }
   .library:hover,
   #library a:hover,
   #note a:hover {
-    color: var(--mint);
+    color: var(--accent);
   }
   #targets button:hover {
-    background: var(--mint);
+    background: var(--accent);
     color: #0b161e;
   }
 }
@@ -711,7 +711,7 @@ noscript a {
   }
   #choose {
     display: inline-flex;
-    color: var(--mint);
+    color: var(--accent);
     font-size: 14px;
     height: 32px;
   }

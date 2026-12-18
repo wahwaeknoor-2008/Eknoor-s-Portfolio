@@ -8,7 +8,6 @@
   const spin = document.querySelector('#spin'),
     label = document.querySelector('#shape-name');
   const disk = new Image();
-  disk.src = 'images/spiral.webp';
   const root = document.documentElement,
     reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const names = ['Galaxy', 'Torus knot', 'Wave'];
@@ -122,7 +121,7 @@
     const mobile = mobileWidth.matches;
     const scale = mobile ? w * 0.55 : Math.min(w * 0.399, h * 0.75);
     ctx.globalCompositeOperation = 'lighter';
-    ctx.translate(mobile ? w * 0.5 : w * 0.573, mobile ? h * 0.49 : h * 0.453);
+    ctx.translate(w * 0.5, h * 0.5);
     ctx.rotate(roll);
     const ct = cos(tilt),
       st = sin(tilt),
@@ -220,11 +219,12 @@
     dpr = Math.min(devicePixelRatio || 1, 1.75);
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
-    background();
+    if (w && h) background();
     refresh();
   }).observe(canvas);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
+    if (visible && !disk.src) disk.src = 'images/spiral.webp';
     refresh();
   }).observe(canvas);
   new MutationObserver(() => {

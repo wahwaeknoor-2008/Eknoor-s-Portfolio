@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
@@ -17,9 +17,9 @@
       property="og:description"
     />
     <meta content="https://eknoorwadhwa.com/" property="og:url" />
-    <meta content="https://eknoorwadhwa.com/images/preview.png" property="og:image" />
+    <meta content="https://eknoorwadhwa.com/images/desktop-preview.jpg" property="og:image" />
     <meta content="summary_large_image" name="twitter:card" />
-    <meta content="#090d12" name="theme-color" />
+    <meta content="#f8f7f2" name="theme-color" />
     <meta
       content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src https://eknoor-project-dial.vercel.app/activity/; form-action 'self' https://formsubmit.co; style-src 'self' 'unsafe-inline'; upgrade-insecure-requests"
       http-equiv="Content-Security-Policy"
@@ -29,11 +29,13 @@
     <link href="favicon.ico" rel="icon" sizes="48x48" />
     <link href="apple-touch-icon.png" rel="apple-touch-icon" />
 
-    <link rel="preload" href="images/spiral.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="images/ew-01.webp" as="image" fetchpriority="high" />
     <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
     <script src="theme-init.js"></script>
     <link href="style.css" rel="stylesheet" />
+    <link rel="stylesheet" href="desk.css" />
     <script defer src="script.js"></script>
+    <script type="module" src="desktop/desk.js"></script>
     <script defer src="geometry.js"></script>
     <script defer src="lab.js"></script>
     <script defer src="map.js"></script>
@@ -84,22 +86,19 @@
     <header>
       <div class="wrap bar">
         <a class="brand" aria-label="Eknoor Wadhwa home" href="#top"
-          ><svg aria-hidden="true" viewBox="0 0 32 32" class="mark">
-            <path
-              stroke="currentColor"
-              stroke-width="3.5"
-              d="M16 0v32M0 16h32M4.69 4.69l22.62 22.62M4.69 27.31 27.31 4.69"
-            /></svg
-          ><span>Eknoor Wadhwa</span></a
+          ><svg aria-hidden="true" viewBox="0 0 76 32" class="mark" fill="currentColor">
+            <path d="M0 1h24v7H8v5h13v6H8v5h16v7H0zM26 1h8l3 19 5-16h6l5 16 3-19h8l-6 30h-9l-4-13-4 13h-9z"/>
+            <path fill="#ff5018" d="M66 23h8v8h-8z"/>
+          </svg></a
         >
         <nav id="site-nav" aria-label="Main">
-          <a href="#work">Work</a><a href="#lab">Lab</a><a href="#journey">About</a
+          <a href="#work">Projects</a><a href="#lab">Lab</a><a href="#journey">About</a
           ><a href="#record">Experience</a><a href="#contact">Contact</a>
         </nav>
         <div class="tools">
           <button id="palette-open" aria-label="Search portfolio" title="Search (Ctrl or Cmd + K)">
             <svg aria-hidden="true" class="ico"><use href="#i-search"></use></svg></button
-          ><button class="theme-toggle" aria-label="Switch to light mode">
+          ><button class="theme-toggle" aria-label="Switch to dark mode">
             <svg aria-hidden="true" class="ico"><use href="#i-moon"></use></svg
             ><svg aria-hidden="true" class="ico"><use href="#i-sun"></use></svg>
           </button>
@@ -119,48 +118,51 @@
           <a href="#contact" class="availability"><i></i>Available for Spring 2027 co-op</a>
           <h1 id="hero-title">Eknoor<br />Wadhwa<span>.</span></h1>
           <p>
-            I study Computer Science at the <strong>University of Waterloo</strong>. I build apps that respond
-            to hand gestures, NFC taps, and sensor data.
+            I study Computer Science at the <strong>University of Waterloo</strong>. I built a <a href="projects/airtouch.html">mouse you control with a pinch</a> and a <a href="projects/devdeck.html">tiny monitor</a> for my Mac.
           </p>
           <div class="actions">
             <a href="#work" class="btn btn-primary"
-              >Explore work <svg aria-hidden="true" class="ico"><use href="#i-arrow-down" /></svg
+              >View projects <svg aria-hidden="true" class="ico"><use href="#i-arrow-down" /></svg
             ></a>
             <a href="hardware/" class="btn"
               ><svg aria-hidden="true" class="ico" viewBox="0 0 24 24">
                 <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10" /></svg
-              >Build in 3D</a
+              >Hardware lab</a
             >
           </div>
         </div>
-        <figure id="sculpture">
-          <div class="draft">
-            <canvas
-              id="universe-canvas"
-              tabindex="0"
-              aria-label="3D spiral galaxy. Drag or use the arrow keys to rotate. Enter changes the figure."
-              role="img"
-            ></canvas>
+        <figure class="computer" id="computer">
+          <div class="desk">
+            <div class="machine">
+              <img alt="" src="images/ew-01.webp" class="backup" width="1280" height="1024" fetchpriority="high" />
+              <canvas class="monitor" aria-hidden="true"></canvas>
+              <canvas class="device" tabindex="0" role="button" aria-label="3D computer. Drag or use arrow keys to rotate. Tap to pet the pixel cat."></canvas>
+            </div>
+            <span class="note" aria-hidden="true">Drag to spin!
+              <svg viewBox="0 0 70 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M62 3C65 28 37 40 8 28M20 23 6 27l9 12"/>
+              </svg>
+            </span>
+            <button class="reset-pc" aria-label="Reset computer view" title="Reset view" hidden>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg>
+            </button>
           </div>
           <figcaption>
-            <span class="hint"
-              ><svg class="ico" aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M3 10c2-6 18-5 18 2s-17 7-18 1m4-1-4-2L2 6" /></svg
-              >Drag to rotate</span
-            >
-            <div class="fig-controls">
-              <button id="previous-figure" title="Previous figure" aria-label="Previous figure">
-                <svg aria-hidden="true" class="ico"><use href="#i-arrow-left" /></svg>
+            <div class="channel" role="group" aria-label="Computer apps">
+              <button data-program="cat" aria-pressed="true" title="Pet the cat">
+                <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10V3l5 4q4-1 8 0l5-4v7c3 15-21 15-18 0Z"/><path d="M8 12v1m8-1v1m-5 3h2"/></svg>Cat
               </button>
-              <span id="shape-name" aria-live="polite">Galaxy</span>
-              <button id="next-figure" title="Next figure" aria-label="Next figure">
-                <svg aria-hidden="true" class="ico"><use href="#i-arrow-right" /></svg>
+              <button data-program="work" aria-pressed="false" title="Browse my projects">
+                <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 18V6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></svg>Projects
               </button>
-              <button id="spin" aria-label="Pause rotation" title="Pause rotation">
-                <svg aria-hidden="true" class="ico" viewBox="0 0 24 24">
-                  <path d="M8 5v14m8-14v14" stroke-width="3" />
-                </svg>
+              <button data-program="arcade" aria-pressed="false" title="Play Cat Hop">
+                <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6h10q3 0 4 5l1 6c0 3-2 4-4 2l-3-3H9l-3 3c-2 2-4 1-4-2l1-6q1-5 4-5ZM6 11h4m-2-2v4m7-1h.1M18 10h.1"/></svg>Arcade
               </button>
+            </div>
+            <div class="program-help" hidden>
+              <button class="channel-back" aria-label="Previous project on computer"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+              <button class="pc-action" aria-live="polite">Tap to start</button>
+              <button class="channel-fwd" aria-label="Next project on computer"><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
             </div>
           </figcaption>
         </figure>
@@ -186,7 +188,7 @@
       </section>
       <section id="work" class="section">
         <div class="section-head">
-          <h2>Selected work</h2>
+          <h2>Selected work<sup>10</sup></h2>
           <div class="switches">
             <button id="index-toggle" aria-pressed="false" aria-controls="collection">
               <svg viewBox="0 0 24 24" class="ico" aria-hidden="true">
@@ -301,6 +303,46 @@
               </div>
             </div>
           </article>
+          <article class="panel" id="panel-devdeck" tabindex="-1">
+            <div class="art">
+              <a href="projects/devdeck.html" aria-label="View DevDeck" tabindex="-1"
+                ><img src="images/devdeck-displays.webp" width="1536" height="1152" style="object-fit:cover;object-position:50% 53%" alt="" loading="lazy" decoding="async"
+              /></a>
+            </div>
+            <div class="caption">
+              <p class="panel-meta mono"><b>02</b> &nbsp; / &nbsp; Embedded systems</p>
+              <h3>
+                <a id="tab-devdeck" href="projects/devdeck.html"
+                  >DevDeck
+                  <svg aria-hidden="true" class="ico"><use href="#i-arrow-up-right"></use></svg
+                ></a>
+              </h3>
+              <p class="panel-sum">
+                Two tiny OLED screens show my Mac’s CPU, memory and network activity over USB.
+              </p>
+              <details>
+                <summary>Project notes</summary>
+                <ul class="bullets">
+                  <li>A Python script sends a fresh sample over USB every second.</li>
+                  <li>Each display runs on its own I2C bus, so both can use the same address.</li>
+                </ul>
+                <ul aria-label="Technologies" class="tech">
+                  <li>ESP32</li>
+                  <li>C++</li>
+                  <li>Python</li>
+                  <li>I2C</li>
+                  <li>USB serial</li>
+                </ul>
+              </details>
+              <div class="links">
+                <a href="projects/devdeck.html"
+                  >View project <svg aria-hidden="true" class="ico"><use href="#i-arrow-up-right"></use></svg
+                ></a>
+                <a href="projects/devdeck.html#stand">3D stand</a>
+                <a href="https://github.com/wahwaeknoor-2008/wahwaeknoor-2008/tree/main/DevDeck">GitHub</a>
+              </div>
+            </div>
+          </article>
           <article class="panel" id="panel-resumind" tabindex="-1">
             <div class="art">
               <a href="projects/resumind.html" aria-label="View Resumind" tabindex="-1"
@@ -314,7 +356,7 @@
               /></a>
             </div>
             <div class="caption">
-              <p class="panel-meta mono"><b>02</b> &nbsp; / &nbsp; Web app</p>
+              <p class="panel-meta mono"><b>03</b> &nbsp; / &nbsp; Web app</p>
               <h3>
                 <a id="tab-resumind" href="projects/resumind.html"
                   >Resumind <svg aria-hidden="true" class="ico"><use href="#i-arrow-up-right"></use></svg
@@ -394,7 +436,7 @@
               /></a>
             </div>
             <div class="caption">
-              <p class="panel-meta mono"><b>03</b> &nbsp; / &nbsp; Android & NFC</p>
+              <p class="panel-meta mono"><b>04</b> &nbsp; / &nbsp; Android & NFC</p>
               <h3>
                 <a id="tab-watpass" href="projects/watpass.html"
                   >WATpass <svg aria-hidden="true" class="ico"><use href="#i-arrow-up-right"></use></svg
@@ -445,7 +487,7 @@
               /></a>
             </div>
             <div class="caption">
-              <p class="panel-meta mono"><b>04</b> &nbsp; / &nbsp; Mobile app</p>
+              <p class="panel-meta mono"><b>05</b> &nbsp; / &nbsp; Mobile app</p>
               <h3>
                 <a id="tab-aura" href="projects/aura.html"
                   >AURA <svg aria-hidden="true" class="ico"><use href="#i-arrow-up-right"></use></svg
@@ -498,7 +540,7 @@
               /></a>
             </div>
             <div class="caption">
-              <p class="panel-meta mono"><b>05</b> &nbsp; / &nbsp; Retrieval</p>
+              <p class="panel-meta mono"><b>06</b> &nbsp; / &nbsp; Retrieval</p>
               <h3>
                 <a id="tab-study" href="projects/study.html"
                   >AI study assistant
@@ -565,7 +607,7 @@
               /></a>
             </div>
             <div class="caption">
-              <p class="panel-meta mono"><b>06</b> &nbsp; / &nbsp; Game development</p>
+              <p class="panel-meta mono"><b>07</b> &nbsp; / &nbsp; Game development</p>
               <h3>
                 <a id="tab-bounce" href="projects/bounce.html"
                   >Butt Bounce <svg aria-hidden="true" class="ico"><use href="#i-arrow-up-right"></use></svg
@@ -633,7 +675,7 @@
               /></a>
             </div>
             <div class="caption">
-              <p class="panel-meta mono"><b>07</b> &nbsp; / &nbsp; Hardware</p>
+              <p class="panel-meta mono"><b>08</b> &nbsp; / &nbsp; Hardware</p>
               <h3>
                 <a id="tab-arduino" href="projects/arduino.html"
                   >Arduino builds
@@ -677,7 +719,7 @@
               /></a>
             </div>
             <div class="caption">
-              <p class="panel-meta mono"><b>08</b> &nbsp; / &nbsp; Hardware</p>
+              <p class="panel-meta mono"><b>09</b> &nbsp; / &nbsp; Hardware</p>
               <h3>
                 <a id="tab-nfc" href="projects/nfc.html"
                   >NFC review cards
@@ -716,7 +758,7 @@
               /></a>
             </div>
             <div class="caption">
-              <p class="panel-meta mono"><b>09</b> &nbsp; / &nbsp; Web design</p>
+              <p class="panel-meta mono"><b>10</b> &nbsp; / &nbsp; Web design</p>
               <h3>
                 <a id="tab-ih" href="projects/ih.html"
                   >IH Website Builders
@@ -748,45 +790,6 @@
                 <a href="projects/ih.html"
                   >View project <svg aria-hidden="true" class="ico"><use href="#i-arrow-up-right"></use></svg
                 ></a>
-              </div>
-            </div>
-          </article>
-          <article class="panel" id="panel-devdeck" tabindex="-1">
-            <div class="art">
-              <a href="projects/devdeck.html" aria-label="View DevDeck" tabindex="-1"
-                ><img src="images/devdeck-displays.webp" width="1536" height="1152" style="object-fit:cover;object-position:50% 53%" alt="" loading="lazy" decoding="async"
-              /></a>
-            </div>
-            <div class="caption">
-              <p class="panel-meta mono"><b>10</b> &nbsp; / &nbsp; Embedded systems</p>
-              <h3>
-                <a id="tab-devdeck" href="projects/devdeck.html"
-                  >DevDeck
-                  <svg aria-hidden="true" class="ico"><use href="#i-arrow-up-right"></use></svg
-                ></a>
-              </h3>
-              <p class="panel-sum">
-                I built a USB desk monitor that shows my MacBook’s CPU, memory and network activity on two OLED screens.
-              </p>
-              <details>
-                <summary>Project notes</summary>
-                <ul class="bullets">
-                  <li>A Python script sends a fresh sample over USB every second.</li>
-                  <li>Each display runs on its own I2C bus, so both can use the same address.</li>
-                </ul>
-                <ul aria-label="Technologies" class="tech">
-                  <li>ESP32</li>
-                  <li>C++</li>
-                  <li>Python</li>
-                  <li>I2C</li>
-                  <li>USB serial</li>
-                </ul>
-              </details>
-              <div class="links">
-                <a href="projects/devdeck.html"
-                  >View project <svg aria-hidden="true" class="ico"><use href="#i-arrow-up-right"></use></svg
-                ></a>
-                <a href="https://github.com/wahwaeknoor-2008/wahwaeknoor-2008/tree/main/DevDeck">Source on GitHub</a>
               </div>
             </div>
           </article>
@@ -855,6 +858,40 @@
             </div>
           </div>
         </div>
+        <details id="universe">
+          <summary>3D particle playground</summary>
+          <figure id="sculpture">
+            <div class="draft">
+              <canvas
+                id="universe-canvas"
+                tabindex="0"
+                aria-label="3D spiral galaxy. Drag or use the arrow keys to rotate. Enter changes the figure."
+                role="img"
+              ></canvas>
+            </div>
+            <figcaption>
+              <span class="hint"
+                ><svg class="ico" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M3 10c2-6 18-5 18 2s-17 7-18 1m4-1-4-2L2 6" /></svg
+                >Drag to rotate</span
+              >
+              <div class="fig-controls">
+                <button id="previous-figure" title="Previous figure" aria-label="Previous figure">
+                  <svg aria-hidden="true" class="ico"><use href="#i-arrow-left" /></svg>
+                </button>
+                <span id="shape-name" aria-live="polite">Galaxy</span>
+                <button id="next-figure" title="Next figure" aria-label="Next figure">
+                  <svg aria-hidden="true" class="ico"><use href="#i-arrow-right" /></svg>
+                </button>
+                <button id="spin" aria-label="Pause rotation" title="Pause rotation">
+                  <svg aria-hidden="true" class="ico" viewBox="0 0 24 24">
+                    <path d="M8 5v14m8-14v14" stroke-width="3" />
+                  </svg>
+                </button>
+              </div>
+            </figcaption>
+          </figure>
+        </details>
         <details id="connections">
           <summary>Projects by technology</summary>
           <p>Pick a technology to see where I used it.</p>
@@ -878,8 +915,9 @@
               opened its lid when you reached toward it.
             </p>
             <p>
-              That interest in physical gestures stuck. These days I’m working on AirTouch, which turns a
-              pinch into a mouse click, and exploring whether a phone could stand in for a student card.
+              The bin only had to decide whether to open. With <a class="under" href="projects/airtouch.html">AirTouch</a>,
+              I had to tell the difference between a click and a drag. I still start most projects with a
+              small frustration, like wanting to check my Mac’s CPU usage without leaving my editor.
             </p>
             <p>
               I’m in my first year of Computer Science at Waterloo. Alongside my classes, I’m building a
@@ -1333,6 +1371,7 @@
           </li>
           <li><a href="#lab">Engineering lab</a></li>
           <li><a href="hardware/">3D hardware game · ESP32 and Uno</a></li>
+          <li><a href="#universe">3D particle playground · Galaxy</a></li>
           <li><a href="#connections">Projects by technology</a></li>
           <li>
             <a href="#method"><span>How I work</span></a>
@@ -1353,6 +1392,9 @@
           <li class="pgroup">Projects</li>
           <li>
             <button data-project="airtouch" type="button">AirTouch<small>Computer vision</small></button>
+          </li>
+          <li>
+            <a data-project="devdeck" href="#work">DevDeck<small>Embedded systems</small></a>
           </li>
           <li>
             <a data-project="resumind" href="#work">Resumind<small>Web app</small></a>
@@ -1377,7 +1419,6 @@
           </li>
           <li>
             <a data-project="ih" href="#work">IH Website Builders<small>Web design</small></a>
-            <a data-project="devdeck" href="#work">DevDeck<small>Embedded systems</small></a>
           </li>
           <li class="pgroup">Actions</li>
           <li>
@@ -1593,7 +1634,7 @@
           "kind": "Project",
           "group": "project",
           "target": "project:devdeck",
-          "snippet": "I built a USB desk monitor that shows my MacBook’s CPU, memory and network activity on two OLED screens.",
+          "snippet": "Two tiny OLED screens show my Mac’s CPU, memory and network activity over USB.",
           "text": "DevDeck ESP32 embedded hardware open source C++ firmware and Python psutil pySerial MacBook macOS USB serial CPU RAM network traffic upload download two OLED displays separate I2C buses 3D printable stand OpenSCAD"
         },
         {
