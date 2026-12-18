@@ -8,8 +8,8 @@ Run `python3 -m http.server 3000` from this folder and open [localhost:3000](htt
 
 ## Finding things
 
-- `index.html` contains the introduction, nine projects, lab, biography, work history, contribution player, topic search, and contact form.
-- `projects/` holds the full case studies. The nine short HTML files at the root forward older links to the canonical pages. Keep `sitemap.xml` in sync with canonical paths.
+- `index.html` contains the introduction, ten projects, lab, biography, work history, contribution player, topic search, and contact form.
+- `projects/` holds the full case studies. The ten short HTML files at the root forward older links to the canonical pages. Keep `sitemap.xml` in sync with canonical paths.
 - `style.css` defines colors, typography, layouts, focus states, and motion. The Latin fonts and their licenses are in `fonts/`.
 - `theme-init.js` restores preferences before paint. `script.js` handles navigation, gallery and index views, search, video, and contact actions.
 - `geometry.js` renders the spiral disk and 3D star fields. Drag or use arrow keys to rotate. Enter cycles between galaxy, knot, and wave. Automatic rotation stops offscreen and respects the pause button and reduced motion.
@@ -36,4 +36,4 @@ Open [the lab](hardware/) from the homepage or jump to a kit with `#uno`, `#esp3
 
 ## Before release
 
-Check the gallery and index with keyboard and touch, open search with Ctrl or Cmd + K, and run each simulation. Check light and dark mode, reduced motion, narrow screens, the nine case studies, and legacy redirects. Verify the co-op dates, contact information, project status, and current PDF before publishing.
+Check the gallery and index with keyboard and touch, open search with Ctrl or Cmd + K, and run each simulation. Check light and dark mode, reduced motion, narrow screens, the ten case studies, and legacy redirects. Verify the co-op dates, contact information, project status, and current PDF before publishing.

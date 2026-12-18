@@ -129,7 +129,7 @@
     clearTimeout(timer);
     timer = setTimeout(() => {
       if (list()) return;
-      $('#project-count').textContent = String(current() + 1).padStart(2, '0') + ' / 09';
+      $('#project-count').textContent = String(current() + 1).padStart(2, '0') + ' / ' + String(panels.length).padStart(2, '0');
     }, 180);
   });
   let drag;
@@ -171,7 +171,7 @@
   window.addEventListener('pointercancel', endDrag);
   indexToggle.onclick = () => {
     const active = gallery.classList.toggle('list');
-    if (!active) $('#project-count').textContent = '01 / 09';
+    if (!active) $('#project-count').textContent = '01 / ' + String(panels.length).padStart(2, '0');
     indexToggle.setAttribute('aria-pressed', String(active));
     $('span', indexToggle).textContent = active ? 'Show gallery' : 'All projects';
     $('.pager').hidden = active;

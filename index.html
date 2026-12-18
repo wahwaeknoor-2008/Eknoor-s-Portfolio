@@ -5,7 +5,7 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Eknoor Wadhwa | Computer Science, University of Waterloo</title>
     <meta
-      content="Eknoor Wadhwa studies Computer Science at the University of Waterloo. Explore nine software and hardware projects, try interactive demos, or get in touch about Spring 2027 co-op."
+      content="Eknoor Wadhwa studies Computer Science at the University of Waterloo. Explore ten software and hardware projects, try interactive demos, or get in touch about Spring 2027 co-op."
       name="description"
     />
     <link href="https://eknoorwadhwa.com/" rel="canonical" />
@@ -13,7 +13,7 @@
     <meta content="Eknoor Wadhwa" property="og:site_name" />
     <meta content="Eknoor Wadhwa | Computer Science, University of Waterloo" property="og:title" />
     <meta
-      content="Eknoor Wadhwa studies Computer Science at the University of Waterloo. Explore nine software and hardware projects, try interactive demos, or get in touch about Spring 2027 co-op."
+      content="Eknoor Wadhwa studies Computer Science at the University of Waterloo. Explore ten software and hardware projects, try interactive demos, or get in touch about Spring 2027 co-op."
       property="og:description"
     />
     <meta content="https://eknoorwadhwa.com/" property="og:url" />
@@ -751,8 +751,47 @@
               </div>
             </div>
           </article>
+          <article class="panel" id="panel-devdeck" tabindex="-1">
+            <div class="art">
+              <a href="projects/devdeck.html" aria-label="View DevDeck" tabindex="-1"
+                ><img src="images/devdeck.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"
+              /></a>
+            </div>
+            <div class="caption">
+              <p class="panel-meta mono"><b>10</b> &nbsp; / &nbsp; Embedded systems</p>
+              <h3>
+                <a id="tab-devdeck" href="projects/devdeck.html"
+                  >DevDeck
+                  <svg aria-hidden="true" class="ico"><use href="#i-arrow-up-right"></use></svg
+                ></a>
+              </h3>
+              <p class="panel-sum">
+                I built a USB desk monitor that shows my MacBook’s CPU, memory and network activity on two OLED screens.
+              </p>
+              <details>
+                <summary>Project notes</summary>
+                <ul class="bullets">
+                  <li>A Python script sends a fresh sample over USB every second.</li>
+                  <li>Each display runs on its own I2C bus, so both can use the same address.</li>
+                </ul>
+                <ul aria-label="Technologies" class="tech">
+                  <li>ESP32</li>
+                  <li>C++</li>
+                  <li>Python</li>
+                  <li>I2C</li>
+                  <li>USB serial</li>
+                </ul>
+              </details>
+              <div class="links">
+                <a href="projects/devdeck.html"
+                  >View project <svg aria-hidden="true" class="ico"><use href="#i-arrow-up-right"></use></svg
+                ></a>
+                <a href="https://github.com/wahwaeknoor-2008/wahwaeknoor-2008/tree/main/DevDeck">Source on GitHub</a>
+              </div>
+            </div>
+          </article>
         </div>
-        <span class="visually-hidden" role="status" id="project-count">01 / 09</span>
+        <span class="visually-hidden" role="status" id="project-count">01 / 10</span>
       </section>
       <section id="lab" class="section">
         <div class="section-head">
@@ -908,6 +947,7 @@
                 <li><span>Generative AI</span></li>
                 <li><span>AI-assisted development</span></li>
                 <li><span>Arduino Uno</span></li>
+                <li><span>ESP32</span></li>
                 <li><span>Sensors</span></li>
                 <li><span>NFC</span></li>
                 <li><span>Android Keystore</span></li>
@@ -1337,6 +1377,7 @@
           </li>
           <li>
             <a data-project="ih" href="#work">IH Website Builders<small>Web design</small></a>
+            <a data-project="devdeck" href="#work">DevDeck<small>Embedded systems</small></a>
           </li>
           <li class="pgroup">Actions</li>
           <li>
@@ -1547,6 +1588,15 @@
           "text": "IH Website Builders Since Nov 2023 Web and business A freelance website-design service I founded in November 2023, working with local businesses. Built and maintained Wix websites for 5+ local businesses Translated client requirements into clear, user-friendly designs Handled content updates, layout changes and troubleshooting Wix HTML Client work"
         },
         {
+          "id": "p-devdeck",
+          "title": "DevDeck",
+          "kind": "Project",
+          "group": "project",
+          "target": "project:devdeck",
+          "snippet": "I built a USB desk monitor that shows my MacBook’s CPU, memory and network activity on two OLED screens.",
+          "text": "DevDeck ESP32 embedded hardware open source C++ firmware and Python psutil pySerial MacBook macOS USB serial CPU RAM network traffic upload download two OLED displays separate I2C buses 3D printable stand OpenSCAD"
+        },
+        {
           "id": "r-0",
           "title": "Founder and freelance web designer, IH Website Builders",
           "kind": "Experience",
@@ -1687,8 +1737,8 @@
           "kind": "Profile",
           "group": "other",
           "target": "#profile",
-          "snippet": "Generative AI, AI-assisted development, Arduino Uno, Sensors, NFC, Android Keystore.",
-          "text": "AI and hardware Generative AI  AI-assisted development  Arduino Uno  Sensors  NFC  Android Keystore "
+          "snippet": "Generative AI, AI-assisted development, Arduino Uno, ESP32, Sensors, NFC, Android Keystore.",
+          "text": "AI and hardware Generative AI  AI-assisted development  Arduino Uno  ESP32  Sensors  NFC  Android Keystore "
         },
         {
           "id": "tk-spoken-languages",
