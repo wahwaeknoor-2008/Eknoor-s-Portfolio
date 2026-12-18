@@ -17,7 +17,7 @@
       property="og:description"
     />
     <meta content="https://eknoorwadhwa.com/projects/devdeck.html" property="og:url" />
-    <meta content="https://eknoorwadhwa.com/images/devdeck.webp" property="og:image" />
+    <meta content="https://eknoorwadhwa.com/images/devdeck-displays.webp" property="og:image" />
     <meta content="summary_large_image" name="twitter:card" />
     <meta content="#090d12" name="theme-color" />
     <meta
@@ -97,16 +97,18 @@
               <a href="https://github.com/wahwaeknoor-2008/wahwaeknoor-2008/tree/main/DevDeck">Code and wiring guide <svg aria-hidden="true" class="ico"><use href="#i-arrow-up-right"></use></svg></a>
             </div>
           </div>
-          <figure style="margin:0">
-            <img src="../images/devdeck.webp" width="1280" height="720" alt="Two OLEDs in a tilted desk stand. The left shows CPU and RAM and the right shows network traffic." />
-            <figcaption style="margin-top:0.7rem">CAD render of the optional stand with sample readings.</figcaption>
+          <figure class="deck-photo">
+            <a href="../images/devdeck-displays.webp">
+              <img src="../images/devdeck-displays.webp" width="1536" height="1152" alt="DevDeck running beside my MacBook. The left OLED shows 1% CPU and 59% RAM. The right shows 5 KiB/s in and 2 KiB/s out." />
+            </a>
+            <figcaption>Both displays running on the breadboard. The left tracks CPU and memory. The right tracks network traffic.</figcaption>
           </figure>
         </div>
         <div class="case-notes">
           <div>
             <h2>Two screens, one address</h2>
-            <p>I tested one display first, then added the second on a separate I2C bus. That let me control both screens independently even if they shared an address. The first shows CPU and memory usage. The second shows how much data is moving in and out of the Mac.</p>
-            <p style="margin-top:1em">The Python monitor waits for the board to identify itself before sending readings. The C++ firmware checks each field and clears stale readings after five seconds without a valid update. I tested the dual-screen build on a breadboard.</p>
+            <p>I tested one display first, then added the second on a separate I2C bus. That let me control both screens independently even if they shared an address.</p>
+            <p style="margin-top:1em">The Python monitor waits for the board to identify itself before sending readings. The C++ firmware checks each field and clears stale readings after five seconds without a valid update.</p>
           </div>
           <div>
             <h2>Tools</h2>
@@ -120,6 +122,23 @@
             <div class="links"><a href="https://github.com/wahwaeknoor-2008/wahwaeknoor-2008/tree/main/DevDeck/print">Printable stand files <svg aria-hidden="true" class="ico"><use href="#i-arrow-up-right"></use></svg></a></div>
           </div>
         </div>
+        <section class="deck-gallery" aria-labelledby="deck-build">
+          <h2 id="deck-build">On the workbench</h2>
+          <div>
+            <figure class="deck-photo">
+              <a href="../images/devdeck-prototype.webp"><img src="../images/devdeck-prototype.webp" width="1536" height="1152" loading="lazy" alt="ESP32 beside the breadboard, connected by a white USB cable to the MacBook and by jumpers to two OLEDs." /></a>
+              <figcaption>The ESP32 was too wide for my breadboard, so I placed it beside the displays. One USB cable carries both power and data.</figcaption>
+            </figure>
+            <figure class="deck-photo">
+              <a href="../images/devdeck-wiring.webp"><img src="../images/devdeck-wiring.webp" width="1536" height="1152" loading="lazy" alt="Overhead view of jumper wires connecting the two OLED modules to the breadboard power rails and the ESP32." /></a>
+              <figcaption>Both screens share the 3.3 V and ground rails. I used GPIO21 and 22 for the first display and GPIO25 and 26 for the second.</figcaption>
+            </figure>
+            <figure class="deck-photo">
+              <a href="../images/devdeck.webp"><img src="../images/devdeck.webp" width="1280" height="720" loading="lazy" alt="CAD rendering of two displays in a green faceplate on a dark angled base." /></a>
+              <figcaption>CAD render of the optional stand. I designed the faceplate and base in OpenSCAD. The fit still needs a physical test.</figcaption>
+            </figure>
+          </div>
+        </section>
         <nav aria-label="Projects" class="proj-nav">
           <a href="ih.html"
             ><svg aria-hidden="true" class="ico"><use href="#i-arrow-left"></use></svg> IH Website Builders</a
